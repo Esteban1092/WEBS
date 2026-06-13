@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | 3D Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        body { background: #0a0a0f; color: #fff; }
+        .admin-login { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 100; background: #0a0a0f; }
+        .login-card { padding: 40px; border-radius: 16px; text-align: center; width: 100%; max-width: 400px; background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); }
+        .login-icon { font-size: 3rem; margin-bottom: 16px; }
+        .login-card h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 8px; }
+        .login-card p { color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+        .form-group { margin-bottom: 16px; text-align: left; }
+        .form-group label { display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 0.9rem; margin-bottom: 6px; color: rgba(255,255,255,0.7); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; font-family: 'Inter', sans-serif; font-size: 0.95rem; outline: none; }
+        .form-group input:focus, .form-group select:focus { border-color: #D4AF37; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border: none; border-radius: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, #B8960C, #D4AF37); color: #000; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,175,55,0.4); }
+        .btn-full { width: 100%; justify-content: center; }
+        .btn-secondary { background: transparent; border: 2px solid #D4AF37; color: #D4AF37; }
+        .gold-text { background: linear-gradient(135deg, #F4E4A0, #D4AF37, #B8960C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold { color: #D4AF37; }
+        .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+        .toast { padding: 14px 20px; border-radius: 8px; display: flex; align-items: center; gap: 10px; font-size: 0.9rem; animation: toastIn 0.3s ease; min-width: 280px; background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); }
+        .toast.success { border-left: 4px solid #4CAF50; }
+        .toast.error { border-left: 4px solid #f44336; }
+        .toast.warning { border-left: 4px solid #FF9800; }
+        .toast.info { border-left: 4px solid #2196F3; }
+        @keyframes toastIn { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal { width: 100%; max-width: 500px; max-height: 90vh; border-radius: 16px; overflow-y: auto; position: relative; background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); }
+        .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: rgba(255,255,255,0.4); cursor: pointer; font-size: 1.2rem; }
+        .modal-content { padding: 32px; }
+        .form-group select option { background: #1a1a2e; color: #fff; }
+    </style>
+</head>
+<body>
+    <canvas id="particles-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+
+    <div class="admin-login" id="adminLogin">
+        <div class="login-card">
+            <div class="login-icon">🔐</div>
+            <h2>Panel <span class="gold-text">Admin</span></h2>
+            <p>Ingresa tus credenciales</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" id="loginUser" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="loginPass" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i> Ingresar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-panel" id="adminPanel" style="display:none;">
+        <aside class="admin-sidebar glass">
+            <div class="sidebar-brand">
+                <span>️</span> 3D <span class="gold">Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-tab="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="sidebar-link" data-tab="products">
+                    <i class="fas fa-cube"></i> Productos 3D
+                </a>
+                <a href="#" class="sidebar-link" data-tab="orders">
+                    <i class="fas fa-shopping-cart"></i> Pedidos
+                </a>
+                <a href="#" class="sidebar-link" data-tab="ideas">
+                    <i class="fas fa-lightbulb"></i> Ideas Clientes
+                </a>
+                <a href="#" class="sidebar-link" data-tab="web-requests">
+                    <i class="fas fa-globe"></i> Solicitudes Web
+                </a>
+                <a href="#" class="sidebar-link" data-tab="donations">
+                    <i class="fas fa-heart"></i> Donaciones
+                </a>
+                <a href="#" class="sidebar-link" data-tab="settings">
+                    <i class="fas fa-cog"></i> Configuración
+                </a>
+                <a href="#" class="sidebar-link" data-tab="live-chat" style="border-left: 3px solid #25D366;">
+                    <i class="fas fa-comments"></i> Chat en Vivo
+                </a>
+            </nav>
+            <button class="btn btn-logout" id="btnLogout" style="margin-top:16px;padding:12px;background:rgba(244,67,54,0.1);border:1px solid rgba(244,67,54,0.3);color:#f44336;border-radius:8px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+        </aside>
+
+        <main class="admin-main" style="flex:1;margin-left:260px;padding:24px;">
+            <header class="admin-header glass" style="display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-radius:16px;margin-bottom:24px;">
+                <h1 id="adminTitle" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;">Dashboard</h1>
+                <div class="admin-user" style="display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;">
+                    <span class="admin-avatar">👤</span>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <div class="tab-content active" id="tab-dashboard">
+                    <div class="stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px;">
+                        <div class="admin-stat glass" style="display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;">
+                            <div class="stat-icon blue" style="width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:rgba(33,150,243,0.15);color:#2196F3;"><i class="fas fa-cube"></i></div>
+                            <div class="stat-info"><span class="stat-value" id="statProducts" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;">0</span><span class="stat-name" style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Productos</span></div>
+                        </div>
+                        <div class="admin-stat glass" style="display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;">
+                            <div class="stat-icon green" style="width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:rgba(76,175,80,0.15);color:#4CAF50;"><i class="fas fa-shopping-cart"></i></div>
+                            <div class="stat-info"><span class="stat-value" id="statOrders" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;">0</span><span class="stat-name" style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Pedidos</span></div>
+                        </div>
+                        <div class="admin-stat glass" style="display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;">
+                            <div class="stat-icon purple" style="width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:rgba(156,39,176,0.15);color:#9C27B0;"><i class="fas fa-lightbulb"></i></div>
+                            <div class="stat-info"><span class="stat-value" id="statIdeas" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;">0</span><span class="stat-name" style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Ideas</span></div>
+                        </div>
+                        <div class="admin-stat glass" style="display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;">
+                            <div class="stat-icon gold" style="width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:rgba(212,175,55,0.15);color:#D4AF37;"><i class="fas fa-dollar-sign"></i></div>
+                            <div class="stat-info"><span class="stat-value" id="statRevenue" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;">$0</span><span class="stat-name" style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Ingresos</span></div>
+                        </div>
+                    </div>
+                    <div class="recent-section glass" style="padding:24px;border-radius:16px;">
+                        <h3 style="font-family:'Space Grotesk',sans-serif;margin-bottom:16px;">📋 Actividad Reciente</h3>
+                        <div class="activity-list" id="activityList"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-products">
+                    <div class="tab-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+                        <h3 style="font-family:'Space Grotesk',sans-serif;">🖨️ Gestionar Productos 3D</h3>
+                        <button class="btn btn-primary" id="btnAddProduct"><i class="fas fa-plus"></i> Nuevo Producto</button>
+                    </div>
+                    <div class="admin-table-container glass" style="border-radius:16px;overflow:hidden;overflow-x:auto;">
+                        <table class="admin-table" style="width:100%;border-collapse:collapse;">
+                            <thead><tr><th style="padding:14px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-weight:600;color:#D4AF37;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,0.15);">Imagen</th><th style="padding:14px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-weight:600;color:#D4AF37;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,0.15);">Nombre</th><th style="padding:14px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-weight:600;color:#D4AF37;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,0.15);">Categoría</th><th style="padding:14px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-weight:600;color:#D4AF37;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,0.15);">Precio</th><th style="padding:14px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-weight:600;color:#D4AF37;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,0.15);">Estado</th><th style="padding:14px 16px;text-align:left;font-family:'Space Grotesk',sans-serif;font-weight:600;color:#D4AF37;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,0.15);">Acciones</th></tr></thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-orders">
+                    <div class="tab-header" style="margin-bottom:24px;"><h3 style="font-family:'Space Grotesk',sans-serif;">🛒 Pedidos Recibidos</h3></div>
+                    <div class="orders-list" id="ordersList"></div>
+                </div>
+
+                <div class="tab-content" id="tab-ideas">
+                    <div class="tab-header" style="margin-bottom:24px;"><h3 style="font-family:'Space Grotesk',sans-serif;">💡 Ideas de Clientes</h3></div>
+                    <div class="ideas-list" id="ideasList"></div>
+                </div>
+
+                <div class="tab-content" id="tab-web-requests">
+                    <div class="tab-header" style="margin-bottom:24px;"><h3 style="font-family:'Space Grotesk',sans-serif;">🌐 Solicitudes de Desarrollo Web</h3></div>
+                    <div class="web-requests-list" id="webRequestsList"></div>
+                </div>
+
+                <div class="tab-content" id="tab-donations">
+                    <div class="tab-header" style="margin-bottom:24px;"><h3 style="font-family:'Space Grotesk',sans-serif;">💝 Donaciones Recibidas</h3></div>
+                    <div class="donations-list" id="donationsList"></div>
+                </div>
+
+                <div class="tab-content" id="tab-settings">
+                    <div class="settings-section glass" style="padding:32px;border-radius:16px;max-width:600px;">
+                        <h3 style="font-family:'Space Grotesk',sans-serif;margin-bottom:24px;">️ Configuración General</h3>
+                        <form id="settingsForm">
+                            <div class="form-group"><label>Nombre del Negocio</label><input type="text" id="settingBusiness" value="3D Studio"></div>
+                            <div class="form-group"><label>WhatsApp</label><input type="text" id="settingWhatsapp" value="5527729551"></div>
+                            <div class="form-group"><label>Instagram</label><input type="text" id="settingInstagram" value="esteban__20108"></div>
+                            <div class="form-group"><label>Correo</label><input type="email" id="settingEmail" value="estebanjesusgonzalezflores@gmail.com"></div>
+                            <div class="form-group"><label>Ubicación</label><input type="text" id="settingLocation" value="Chalco, Estado de México"></div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar Cambios</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-live-chat">
+                    <div class="tab-header" style="margin-bottom:24px;">
+                        <h3 style="font-family:'Space Grotesk',sans-serif;">💬 Chat en Vivo con Clientes</h3>
+                        <span style="font-size:0.85rem; color: var(--text-muted);">Los mensajes se actualizan automaticamente</span>
+                    </div>
+                    <div class="live-chat-container glass" style="padding:24px; border-radius:16px;">
+                        <div class="chat-clients-list" id="chatClientsList" style="margin-bottom:24px;">
+                            <h4 style="font-family:'Space Grotesk',sans-serif; margin-bottom:12px; color: var(--gold);">Clientes conectados:</h4>
+                            <div id="clientsList"></div>
+                        </div>
+                        <div class="chat-conversation" id="chatConversation" style="display:none;">
+                            <div class="chat-header" style="padding:12px; background: rgba(255,255,255,0.05); border-radius:8px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+                                <span id="chatClientName" style="font-weight:600;"></span>
+                                <button class="btn btn-secondary" id="clearChatBtn" style="padding:6px 12px; font-size:0.8rem;">Limpiar chat</button>
+                            </div>
+                            <div class="chat-messages" id="chatMessages" style="max-height:400px; overflow-y:auto; margin-bottom:16px; padding:16px; background: rgba(0,0,0,0.2); border-radius:8px;"></div>
+                            <div class="chat-input-row" style="display:flex; gap:8px;">
+                                <input type="text" id="adminChatReplyInput" placeholder="Escribe tu respuesta..." style="flex:1; padding:12px 16px; background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); border-radius:8px; color:#fff; outline:none;">
+                                <button class="btn btn-primary" id="adminChatReplyBtn"><i class="fas fa-paper-plane"></i> Enviar</button>
+                            </div>
+                        </div>
+                        <div id="noChatSelected" style="text-align:center; padding:40px; color: var(--text-muted);">
+                            <i class="fas fa-comments" style="font-size:3rem; margin-bottom:16px; opacity:0.3;"></i>
+                            <p>Selecciona un cliente para ver la conversacion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="adminModalOverlay">
+        <div class="modal" id="adminModal">
+            <button class="modal-close" id="adminModalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-content" id="adminModalContent"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="adminToastContainer"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        // Particles inline para no depender de archivo externo
+        (function() {
+            var canvas = document.getElementById('particles-canvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var particles = [];
+            var mouse = { x: null, y: null, radius: 150 };
+
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            resize();
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', function(e) { mouse.x = e.x; mouse.y = e.y; });
+            window.addEventListener('mouseout', function() { mouse.x = null; mouse.y = null; });
+
+            for (var i = 0; i < 60; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedX: (Math.random() - 0.5) * 0.8,
+                    speedY: (Math.random() - 0.5) * 0.8,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (var i = 0; i < particles.length; i++) {
+                    var p = particles[i];
+                    p.x += p.speedX; p.y += p.speedY;
+                    if (p.x > canvas.width) p.x = 0; if (p.x < 0) p.x = canvas.width;
+                    if (p.y > canvas.height) p.y = 0; if (p.y < 0) p.y = canvas.height;
+
+                    if (mouse.x !== null) {
+                        var dx = mouse.x - p.x, dy = mouse.y - p.y;
+                        var dist = Math.sqrt(dx*dx + dy*dy);
+                        if (dist < mouse.radius) {
+                            var force = (mouse.radius - dist) / mouse.radius;
+                            p.x -= (dx/dist) * force * 2; p.y -= (dy/dist) * force * 2;
+                        }
+                    }
+
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                    ctx.fillStyle = 'rgba(255,255,255,' + p.opacity + ')'; ctx.fill();
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.size*0.5, 0, Math.PI*2);
+                    ctx.fillStyle = 'rgba(212,175,55,' + (p.opacity*0.5) + ')'; ctx.fill();
+
+                    for (var j = i+1; j < particles.length; j++) {
+                        var p2 = particles[j];
+                        var ddx = p.x - p2.x, ddy = p.y - p2.y;
+                        var d = Math.sqrt(ddx*ddx + ddy*ddy);
+                        if (d < 120) {
+                            ctx.beginPath(); ctx.strokeStyle = 'rgba(212,175,55,' + ((1-d/120)*0.3) + ')';
+                            ctx.lineWidth = 0.5; ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+    </script>
+</body>
+</html>

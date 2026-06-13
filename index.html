@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Print Studio | Impresiones 3D & Desarrollo Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <span class="loader-text">3D STUDIO</span>
+        </div>
+    </div>
+
+    <nav class="navbar glass" id="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🖨️</span>
+            <span class="brand-text">3D <span class="gold">Studio</span></span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#inicio" class="nav-link active" data-section="inicio">
+                <span class="nav-emoji">🏠</span> Inicio
+            </a>
+            <a href="#impresiones" class="nav-link" data-section="impresiones">
+                <span class="nav-emoji">🖨️</span> Impresiones 3D
+            </a>
+            <a href="#webs" class="nav-link" data-section="webs">
+                <span class="nav-emoji"></span> Webs
+            </a>
+            <a href="#donaciones" class="nav-link" data-section="donaciones">
+                <span class="nav-emoji">💝</span> Donaciones
+            </a>
+            <a href="#contacto" class="nav-link" data-section="contacto">
+                <span class="nav-emoji"></span> Contacto
+            </a>
+        </div>
+        <div class="nav-actions">
+            <div class="search-container glass" id="searchContainer">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Buscar impresiones, webs..." id="searchInput">
+                <div class="search-results glass" id="searchResults"></div>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge glass">
+                <span class="badge-dot"></span>
+                Mini empresa joven & innovadora
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">Creamos tus</span>
+                <span class="title-line gold-text">Ideas en 3D</span>
+                <span class="title-line">& Webs Profesionales</span>
+            </h1>
+            <p class="hero-description">
+                Transformamos tus ideas en realidad. Impresiones 3D de alta calidad y desarrollo web profesional.
+            </p>
+            <div class="hero-buttons">
+                <a href="#impresiones" class="btn btn-primary glass">
+                    <i class="fas fa-cube"></i> Ver Impresiones
+                </a>
+                <a href="#webs" class="btn btn-secondary glass">
+                    <i class="fas fa-code"></i> Solicitar Web
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat glass">
+                    <span class="stat-number" data-count="150">0</span>
+                    <span class="stat-label">Proyectos</span>
+                </div>
+                <div class="stat glass">
+                    <span class="stat-number" data-count="50">0</span>
+                    <span class="stat-label">Clientes</span>
+                </div>
+                <div class="stat glass">
+                    <span class="stat-number" data-count="100">0</span>
+                    <span class="stat-label">% Satisfacción</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card glass" id="floatingCard1">
+                <i class="fas fa-cube"></i>
+                <span>PLA Premium</span>
+            </div>
+            <div class="floating-card glass" id="floatingCard2">
+                <i class="fas fa-laptop-code"></i>
+                <span>Web Responsive</span>
+            </div>
+            <div class="floating-card glass" id="floatingCard3">
+                <i class="fas fa-rocket"></i>
+                <span>Entrega Rápida</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="shipping-notice glass" id="shippingNotice">
+        <div class="notice-icon">📦</div>
+        <div class="notice-content">
+            <h3><i class="fas fa-info-circle"></i> Información de Envíos — Solo Impresiones 3D</h3>
+            <ul>
+                <li><strong>📍 SOLO EN CHALCO:</strong> Envío local <span class="highlight-green">sin costo extra</span>.</li>
+                <li><strong>🏙️ CDMX / EdoMex:</strong> Se enviará pero tendrá <span class="highlight-gold">costo extra</span>.</li>
+                <li><strong>️ NO se hacen devoluciones</strong> en impresiones 3D.</li>
+                <li><strong>🏪 No contamos con sucursales</strong>, pero sí se puede hacer <span class="highlight-green">retiro de pedidos</span> y envíos a domicilio.</li>
+            </ul>
+        </div>
+        <button class="notice-close" id="noticeClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <section class="section" id="impresiones">
+        <div class="section-header">
+            <span class="section-badge glass">🖨️ Catálogo</span>
+            <h2 class="section-title">Impresiones <span class="gold-text">3D</span></h2>
+            <p class="section-subtitle">Explora nuestro catálogo de impresiones 3D de alta calidad</p>
+        </div>
+        <div class="filters glass">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="figuras">Figuras</button>
+            <button class="filter-btn" data-filter="funcional">Funcional</button>
+            <button class="filter-btn" data-filter="decoracion">Decoración</button>
+            <button class="filter-btn" data-filter="personalizado">Personalizado</button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="custom-order-section glass">
+            <h3>¿Tienes una idea personalizada? </h3>
+            <p>Envíanos tu idea y te hacemos una cotización sin compromiso</p>
+            <button class="btn btn-primary" id="btnCustomOrder">
+                <i class="fas fa-paper-plane"></i> Enviar mi idea
+            </button>
+        </div>
+    </section>
+
+    <section class="section" id="webs">
+        <div class="section-header">
+            <span class="section-badge glass">🌐 Servicios Web</span>
+            <h2 class="section-title">Desarrollo <span class="gold-text">Web</span></h2>
+            <p class="section-subtitle">Creamos tu sitio web profesional a medida</p>
+        </div>
+        <div class="web-services">
+            <div class="service-card glass">
+                <div class="service-icon">📄</div>
+                <h3>Básica</h3>
+                <p>Ideal para empezar tu presencia online</p>
+                <ul class="service-features">
+                    <li>Landing page</li>
+                    <li>Diseño responsivo</li>
+                    <li>Formulario de contacto</li>
+                    <li>1 revisión incluida</li>
+                    <li>Hosting 1 mes</li>
+                </ul>
+                <span class="service-price">$3,000 MXN</span>
+                <div class="service-payment-info">
+                    <small>⏰ Entrega: 7 días hábiles</small>
+                    <small>💳 Opciones de pago:</small>
+                    <small>• De golpe: $3,000</small>
+                    <small>• 1 semana: $3,000</small>
+                    <small>• Adelanto 50%: $1,500</small>
+                </div>
+                <button class="btn btn-primary btn-service" data-service="basica">Solicitar</button>
+            </div>
+            <div class="service-card glass featured">
+                <div class="service-badge">⭐ MÁS POPULAR</div>
+                <div class="service-icon">🏪</div>
+                <h3>Profesional</h3>
+                <p>Para negocios que necesitan más funciones</p>
+                <ul class="service-features">
+                    <li>Hasta 5 páginas</li>
+                    <li>Diseño personalizado</li>
+                    <li>SEO básico</li>
+                    <li>Blog integrado</li>
+                    <li>3 revisiones incluidas</li>
+                    <li>Hosting 3 meses</li>
+                </ul>
+                <span class="service-price">$8,000 MXN</span>
+                <div class="service-payment-info">
+                    <small>⏰ Entrega: 15 días hábiles</small>
+                    <small>💳 Opciones de pago:</small>
+                    <small>• De golpe: $8,000</small>
+                    <small>• 3 semanas: $2,667/semana</small>
+                    <small>• Adelanto 50%: $4,000</small>
+                </div>
+                <button class="btn btn-primary btn-service" data-service="profesional">Solicitar</button>
+            </div>
+            <div class="service-card glass">
+                <div class="service-icon">🚀</div>
+                <h3>Premium</h3>
+                <p>Soluciones completas y avanzadas</p>
+                <ul class="service-features">
+                    <li>Páginas ilimitadas</li>
+                    <li>E-commerce</li>
+                    <li>Panel admin</li>
+                    <li>SEO avanzado</li>
+                    <li>Revisiones ilimitadas</li>
+                    <li>Hosting 6 meses</li>
+                    <li>Soporte prioritario</li>
+                </ul>
+                <span class="service-price">$15,000+ MXN</span>
+                <div class="service-payment-info">
+                    <small>⏰ Entrega: 30 días hábiles</small>
+                    <small>💳 Opciones de pago:</small>
+                    <small>• De golpe: $15,000</small>
+                    <small>• 6 semanas: $2,500/semana</small>
+                    <small>• Adelanto 50%: $7,500</small>
+                </div>
+                <button class="btn btn-primary btn-service" data-service="premium">Solicitar</button>
+            </div>
+        </div>
+        <div class="web-notice glass">
+            <h4>📋 Información Importante</h4>
+            <ul>
+                <li><strong>💳 Opciones de Pago Flexibles:</strong> Puedes pagar <span class="highlight-gold">de golpe, semanalmente o con adelanto del 50%</span> y el resto al entregar.</li>
+                <li><strong>⏰ Garantía de Tiempo:</strong> Entregas en <span class="highlight-gold">7, 15 y 30 días hábiles</span> respectivamente (Básica, Profesional, Premium).</li>
+                <li><strong>🔧 Mantenimiento:</strong> Después del período de hosting incluido, el mantenimiento es de <span class="highlight-gold">$300 - $500 MXN al mes</span>.</li>
+                <li><strong>📝 Revisiones adicionales:</strong> Cada revisión adicional después de las incluidas se cobra <span class="highlight-gold">aparte</span>. Consulta precios.</li>
+                <li><strong>⚠️ Nota Plan Básico:</strong> El plan básico incluye <span class="highlight-gold">solo 1 revisión</span>. Revisiones adicionales tienen costo extra. Ideal para proyectos simples y definidos.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" id="donaciones">
+        <div class="section-header">
+            <span class="section-badge glass">💝 Apóyanos</span>
+            <h2 class="section-title">Donaciones <span class="gold-text">& Apoyo</span></h2>
+            <p class="section-subtitle">Tu apoyo nos ayuda a seguir creciendo y mejorando</p>
+        </div>
+        <div class="donation-cards">
+            <div class="donation-card glass">
+                <div class="donation-emoji">☕</div>
+                <h3>Un Café</h3>
+                <p>Nos ayudas a mantenernos despiertos ☕</p>
+                <span class="donation-amount">$50 MXN</span>
+                <button class="btn btn-primary btn-donate" data-amount="50">Donar</button>
+            </div>
+            <div class="donation-card glass">
+                <div class="donation-emoji">❤️</div>
+                <h3>Aprecio</h3>
+                <p>Tu apoyo significa mucho para nosotros ❤️</p>
+                <span class="donation-amount">$100 MXN</span>
+                <button class="btn btn-primary btn-donate" data-amount="100">Donar</button>
+            </div>
+            <div class="donation-card glass featured">
+                <div class="donation-emoji">⭐</div>
+                <h3>Estrella</h3>
+                <p>Eres una estrella en nuestro proyecto ⭐</p>
+                <span class="donation-amount">$250 MXN</span>
+                <button class="btn btn-primary btn-donate" data-amount="250">Donar</button>
+            </div>
+            <div class="donation-card glass">
+                <div class="donation-emoji"></div>
+                <h3>Premium</h3>
+                <p>Apoyo excepcional que nos impulsa 🚀</p>
+                <span class="donation-amount">$500 MXN</span>
+                <button class="btn btn-primary btn-donate" data-amount="500">Donar</button>
+            </div>
+            <div class="donation-card glass custom-donation">
+                <div class="donation-emoji">💛</div>
+                <h3>Monto Personalizado</h3>
+                <p>Dona la cantidad que desees</p>
+                <div class="custom-amount-row">
+                    <span class="currency">$</span>
+                    <input type="number" class="custom-amount-input" id="customDonationAmount" placeholder="MXN" min="10">
+                </div>
+                <button class="btn btn-primary btn-donate-custom">Donar</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contacto">
+        <div class="section-header">
+            <span class="section-badge glass">📱 Contáctanos</span>
+            <h2 class="section-title">Contacto <span class="gold-text">& Redes</span></h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card glass">
+                <div class="contact-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+                <h3>WhatsApp</h3>
+                <p>55 2772 9551</p>
+                <a href="https://wa.me/525527729551" target="_blank" class="btn btn-primary">Enviar Mensaje</a>
+            </div>
+            <div class="contact-card glass">
+                <div class="contact-icon instagram"><i class="fab fa-instagram"></i></div>
+                <h3>Instagram</h3>
+                <p>@esteban__20108</p>
+                <a href="https://instagram.com/esteban__20108" target="_blank" class="btn btn-primary">Seguir</a>
+            </div>
+            <div class="contact-card glass">
+                <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
+                <h3>Correo</h3>
+                <p class="email-text">estebanjesusgonzalezflores@gmail.com</p>
+                <a href="mailto:estebanjesusgonzalezflores@gmail.com" class="btn btn-primary">Enviar Email</a>
+            </div>
+        </div>
+        <div class="location-info glass">
+            <h3><i class="fas fa-map-marker-alt"></i> Ubicación & Puntos de Encuentro</h3>
+            <p><strong>📍 Chalco, Estado de México</strong></p>
+            <p>No contamos con sucursales, pero puedes recoger tu pedido en nuestros puntos de encuentro o solicitar envío a domicilio.</p>
+            <div class="pickup-points">
+                <h4>📍 Puntos de Encuentro en Chalco:</h4>
+                <ul>
+                    <li>🏬 <strong>Plaza 2 Mil</strong> — Chalco Centro</li>
+                    <li>⛪ <strong>Iglesia de Chalco</strong> — Centro histórico</li>
+                    <li>🏪 <strong>Sebastián</strong> — Zona centro</li>
+                    <li>🏬 <strong>Plaza Hidalgo</strong> — Chalco</li>
+                    <li>👓 <strong>Óptica de Chalco</strong> — Centro</li>
+                    <li>️ <strong>Ixtapaluca</strong> — Zona norte</li>
+                    <li>🏘️ <strong>Cortijo</strong> — Chalco</li>
+                    <li>🏘️ <strong>Snedero</strong> — Chalco</li>
+                </ul>
+            </div>
+            <p class="location-note">🚚 Envío local GRATIS en Chalco | CDMX/EdoMex con costo extra</p>
+        </div>
+    </section>
+
+    <footer class="footer glass">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-icon">🖨️</span>
+                <span class="brand-text">3D <span class="gold">Studio</span></span>
+                <p>Mini empresa joven e innovadora</p>
+            </div>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#impresiones">Impresiones 3D</a>
+                <a href="#webs">Desarrollo Web</a>
+                <a href="#donaciones">Donaciones</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://wa.me/525527729551" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com/esteban__20108" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:estebanjesusgonzalezflores@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 3D Studio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="chatbot-toggle glass" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+        <span class="chatbot-badge">1</span>
+    </div>
+
+    <div class="admin-chat-toggle glass" id="adminChatToggle">
+        <i class="fab fa-whatsapp"></i>
+        <span class="admin-chat-badge">Habla con el admin</span>
+    </div>
+
+    <div class="chatbot glass" id="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar"></div>
+            <div class="chatbot-info">
+                <h4>Asistente 3D Studio</h4>
+                <span class="chatbot-status"><span class="status-dot"></span> En línea</span>
+            </div>
+            <button class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content glass">
+                    <p>¡Hola! 👋 Soy el asistente de 3D Studio. Puedo ayudarte con:</p>
+                    <ul>
+                        <li>️ Información sobre impresiones 3D</li>
+                        <li>💰 Cotizaciones de piezas</li>
+                        <li>🌐 Desarrollo web</li>
+                        <li>📦 Envíos y entregas</li>
+                    </ul>
+                    <p>¿En qué te puedo ayudar?</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Escribe tu pregunta...">
+            <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div class="admin-chat glass" id="adminChat">
+        <div class="admin-chat-header">
+            <div class="admin-chat-avatar"></div>
+            <div class="admin-chat-info">
+                <h4>Chat con Esteban (Admin)</h4>
+                <span class="admin-chat-status"><span class="status-dot"></span> <span id="adminOnlineStatus">Disponible 3PM - 9PM</span></span>
+            </div>
+            <button class="admin-chat-close" id="adminChatClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="admin-chat-messages" id="adminChatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">👤</div>
+                <div class="message-content glass">
+                    <p>Hola! Soy Esteban, el admin de 3D Studio. En que te puedo ayudar?</p>
+                    <p style="font-size:0.8rem; color: var(--text-muted); margin-top:8px;">Horario: 3:00 PM - 9:00 PM</p>
+                </div>
+            </div>
+        </div>
+        <div class="admin-chat-input">
+            <input type="text" id="adminChatInput" placeholder="Escribe tu mensaje...">
+            <button id="adminChatSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal glass" id="modal">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="js/config.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/stripe.js"></script>
+</body>
+</html>
